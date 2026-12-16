@@ -1,5 +1,13 @@
 schema: spec-driven
 
+context: |
+  pi / pi-dashboard plugin for JUDO projects; consumed by the pi-dashboard stack, not by the generated application.
+  Read docs/planning-brief.md for decisions and the overlay / /judo-init design.
+  Plain npm semver; never judoctl version strings. One npm package with `pi` and `pi-dashboard-plugin` fields.
+  Pi-native from scratch: never port legacy Claude Code assets (.claude/**, judospec Python guards).
+  Guards must follow judo-ng's mvnd default (change mvnd-default); they inspect only commands the agent runs directly.
+  Plugin server TypeScript must be erasable (no enum, runtime namespace, parameter properties; use import type).
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
