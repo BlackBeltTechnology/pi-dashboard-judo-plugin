@@ -1,0 +1,17 @@
+{
+  "name": "@blackbelt-technology/pi-dashboard-judo-plugin",
+  "version": "0.0.0",
+  "description": "pi / pi-dashboard plugin for JUDO projects: skills, subagents, guards, settings, KB wiring, /judo-init and /judo-doctor.",
+  "type": "module",
+  "keywords": ["pi-package", "pi-dashboard-plugin", "judo"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BlackBeltTechnology/pi-dashboard-judo-plugin"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
