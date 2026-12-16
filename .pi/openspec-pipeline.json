@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "git": { "baseBranch": "develop" },
+  "isolation": { "mode": "branch" },
+  "verify": { "test": "npm test", "build": "npm run build" },
+  "forge": { "kind": "github", "mergeStrategy": "squash" },
+  "review": {
+    "local": { "enabled": true, "model": "@review" },
+    "remote": { "engine": "none" }
+  },
+  "tests": {
+    "levels": {
+      "unit": { "glob": "test/**/*.test.ts", "cmd": "npx vitest run", "category": "L1" }
+    }
+  },
+  "mockups": { "enabled": false },
+  "docs": { "enabled": false }
+}
