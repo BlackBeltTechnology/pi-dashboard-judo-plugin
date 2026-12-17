@@ -1,8 +1,9 @@
 {
   "name": "@blackbelt-technology/pi-dashboard-judo-plugin",
-  "version": "0.0.0",
-  "description": "pi / pi-dashboard plugin for JUDO projects: skills, subagents, guards, settings, KB wiring, /judo-init and /judo-doctor.",
+  "version": "0.1.0",
+  "description": "pi / pi-dashboard plugin for JUDO application projects: command guard, skills, subagents, /judo-init and /judo-doctor.",
   "type": "module",
+  "license": "MIT",
   "keywords": ["pi-package", "pi-dashboard-plugin", "judo"],
   "repository": {
     "type": "git",
@@ -13,5 +14,49 @@
   },
   "engines": {
     "node": ">=22.19.0"
+  },
+  "files": [
+    "src",
+    "skills",
+    "agents",
+    "LICENSE",
+    "README.md",
+    "!**/AGENTS.md"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "pi": {
+    "extensions": ["src/extension.ts"],
+    "skills": ["skills"]
+  },
+  "pi-dashboard-plugin": {
+    "id": "judo",
+    "displayName": "JUDO",
+    "hostApi": "^3.0.0",
+    "claims": [],
+    "projectTypes": [
+      { "type": "judo", "markers": ["judo-version.properties"] }
+    ]
+  },
+  "judo": {
+    "supported": {
+      "template": "20261103_151217",
+      "judoCli": "20261209_050755"
+    }
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": { "optional": true }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }
