@@ -1,6 +1,6 @@
 # test/
 
-vitest suites (`npm test`). Row ids `E*`/`X*` refer to `openspec/changes/add-judo-plugin-v1/test-plan.md`. Global KB path is always a temp path (`noGlobal()`), never the user's file.
+vitest suites (`npm test`). Row ids `E*`/`X*` refer to `openspec/changes/archive/2026-12-17-add-judo-plugin-v1/test-plan.md`. Global KB path is always a temp path (`noGlobal()`), never the user's file.
 
 | File | Purpose |
 |---|---|

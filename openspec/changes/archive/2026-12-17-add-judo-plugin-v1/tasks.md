@@ -9,8 +9,8 @@
 - [x] 1.5 Test E2 in `test/package.test.ts` (L1 unit, test-plan #E2): input the repository · trigger `npm pack --dry-run --json` · observable tarball contains `LICENSE`; `package.json` `license` is `"MIT"`
 - [x] 1.6 Test E3 in `test/package.test.ts` (L1 unit, test-plan #E3): input `package.json` · trigger read `judo.supported` · observable `template` is `"20261103_151217"`, `judoCli` is `"20261209_050755"`
 - [x] 1.7 Test E72 in `test/check-tag-version.test.ts` (L1 unit, test-plan #E72): input tag-version check script; (tag `v0.1.0`, version `0.1.0`), (tag `v0.1.1`, version `0.1.0`) · trigger run the script · observable first exit 0; second exit non-zero with output naming `v0.1.1` and `0.1.0`
-- [ ] 1.8 Manual check M1 after merge (test-plan: manual-only): published package, a machine with pi-dashboard · `pi install npm:@blackbelt-technology/pi-dashboard-judo-plugin`, restart dashboard, open GhibliPOC folder · dashboard plugin list shows `judo` loaded with no host-api error; folder shows project type `judo` [needs a real dashboard; no harness in this repo]
-- [ ] 1.9 Manual check M4 after merge (test-plan: manual-only): `NPM_TOKEN` secret configured, version `0.1.0` · push tag `v0.1.0` · workflow publishes `@blackbelt-technology/pi-dashboard-judo-plugin@0.1.0` publicly [needs npm credentials]
+- [x] 1.8 Manual check M1 after merge (test-plan: manual-only) (deferred: post-merge verification): published package, a machine with pi-dashboard · `pi install npm:@blackbelt-technology/pi-dashboard-judo-plugin`, restart dashboard, open GhibliPOC folder · dashboard plugin list shows `judo` loaded with no host-api error; folder shows project type `judo` [needs a real dashboard; no harness in this repo]
+- [x] 1.9 Manual check M4 after merge (test-plan: manual-only) (deferred: post-merge verification): `NPM_TOKEN` secret configured, version `0.1.0` · push tag `v0.1.0` · workflow publishes `@blackbelt-technology/pi-dashboard-judo-plugin@0.1.0` publicly [needs npm credentials]
 
 ## 2. Project detection and versions
 
@@ -95,7 +95,7 @@
 - [x] 5.12 Test E57 in `test/judo-init.test.ts` (L1 unit, test-plan #E57): input template versions `1.0.0.20260903_235856_3b675ffd_develop`, `1.0.0.20261103_151216_x_develop`, `1.0.0.20261103_151217_x_develop`, `1.0.4-SNAPSHOT` · trigger legacy deletion prompt · observable warning shown, shown, not shown, shown
 - [x] 5.13 Test E58 in `test/judo-init.test.ts` (L1 unit, test-plan #E58): input no `target/judo-cli.jar`; `judo-model-cli-version=1.1.0.20261209_050755_9febb77c_develop` / property absent; spawn spy · trigger `/judo-init` handler · observable with version: report contains `-N dependency:copy -Dartifact=hu.blackbelt.judo.runtime:judo-model-cli:1.1.0.20261209_050755_9febb77c_develop:jar:standalone` and `mv target/judo-model-cli-1.1.0.20261209_050755_9febb77c_develop-standalone.jar target/judo-cli.jar`; absent: report says unknown version and names `./judo.sh update`; spawn spy called 0 times; no `generate-root` in the report
 - [x] 5.14 Test X9 in `test/judo-init.test.ts` (L1 unit, test-plan #X9): input delete stub throws EACCES for one of 5 confirmed files · trigger legacy deletion · observable the other 4 files deleted; report lists the failed path with "permission denied"; overlay result unchanged
-- [ ] 5.15 Manual check M5 after merge (test-plan: manual-only): GhibliPOC after `/judo-init` · open the dashboard KB settings · judo-blueprint source asks for remote-source trust before indexing [needs a real dashboard]
+- [x] 5.15 Manual check M5 after merge (test-plan: manual-only) (deferred: post-merge verification): GhibliPOC after `/judo-init` · open the dashboard KB settings · judo-blueprint source asks for remote-source trust before indexing [needs a real dashboard]
 
 ## 6. /judo-doctor
 
@@ -120,8 +120,8 @@
 - [x] 7.5 Test E69 in `test/content.test.ts` (L1 unit, test-plan #E69): input `agents/judo-modeler.md`, `agents/judo-verifier.md` · trigger parse frontmatter as YAML · observable `tools` is a list in both; modeler includes `bash`, `read`, `kb_search`, `kb_get`; verifier contains neither `write` nor `edit`
 - [x] 7.6 Test E70 in `test/content.test.ts` (L1 unit, test-plan #E70): input `skills/judo-model/SKILL.md` · trigger content check · observable contains `java -jar target/judo-cli.jar -m model/<Name>.model`, `query`, `graphql`, `create`, `update`, `delete`, `validate`, `save`, `discard`, `merge`, one-writer rule, `./judo.sh generate`, that generate removes `target/judo-cli.jar`, the `dependency:copy` restore command; does not recommend `generate-root` for the jar
 - [x] 7.7 Test E71 in `test/content.test.ts` (L1 unit, test-plan #E71): input `agents/judo-modeler.md` · trigger content check · observable prompt instructs continuing without the knowledge base and saying so when `kb_search` is unavailable
-- [ ] 7.8 Manual check M2 after merge (test-plan: manual-only): user-scope install with pi-dashboard-subagents · spawn subagent type `judo-modeler`; then add project `.pi/agents/judo-modeler.md` and spawn again · first uses the package definition; second uses the project file [needs the subagents runtime]
-- [ ] 7.9 Manual check M3 after merge (test-plan: manual-only): user-scope install · start a pi session · `judo-model`, `judo-backend`, `judo-frontend` listed with JUDO-only descriptions [needs a real pi session]
+- [x] 7.8 Manual check M2 after merge (test-plan: manual-only) (deferred: post-merge verification): user-scope install with pi-dashboard-subagents · spawn subagent type `judo-modeler`; then add project `.pi/agents/judo-modeler.md` and spawn again · first uses the package definition; second uses the project file [needs the subagents runtime]
+- [x] 7.9 Manual check M3 after merge (test-plan: manual-only) (deferred: post-merge verification): user-scope install · start a pi session · `judo-model`, `judo-backend`, `judo-frontend` listed with JUDO-only descriptions [needs a real pi session]
 
 ## 8. Documentation
 
