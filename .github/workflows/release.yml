@@ -9,18 +9,37 @@ permissions:
 
 jobs:
   publish:
+    # npm trusted publishing (OIDC): no stored npm token. The trusted publisher on
+    # npmjs.com is bound to BlackBeltTechnology/pi-dashboard-judo-plugin,
+    # workflow release.yml, environment npm-publish. GitHub-hosted runner required.
     runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: 24
           registry-url: https://registry.npmjs.org
+          # No dependency cache: this job can publish.
       - run: node scripts/check-tag-version.mjs "$GITHUB_REF_NAME"
+      - name: Upgrade npm for trusted publishing (OIDC needs npm >= 11.5.1)
+        run: npm install -g npm@latest
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Skip when this version is already on npm
+        id: registry
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published; skipping npm publish." >> "$GITHUB_STEP_SUMMARY"
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.registry.outputs.published == 'false'
+        run: npm publish --access public

@@ -14,6 +14,6 @@ vitest suites (`npm test`). Row ids `E*`/`X*` refer to `openspec/changes/archive
 | `helpers.ts` | `makeProject`, `tmpDir`, `write(Json)`, `git`, `gitInit`, `snapshot` (bytes+mtime), `noGlobal`, version consts. |
 | `judo-init.test.ts` | E49–E58, X9: /judo-init plan, confirm, trust notes, report, legacy deletion (173 files, links, warnings), jar restore, partial deletion failure. |
 | `overlay.test.ts` | E30–E47, X1–X6: values, merge, KB sources, D4 rows, kept/orphan/unanswered policy, idempotence, older plugin, safe writes. |
-| `package.test.ts` | E1–E3: packed tarball, manifest fields, license, `judo.supported`; workflow structure (no actionlint locally). |
+| `package.test.ts` | E1–E3: packed tarball, manifest fields, license, `judo.supported`; workflow structure (no actionlint locally); release via npm trusted publishing: env `npm-publish`, `id-token: write`, Node 24, npm@latest, no token, skip when version already published. |
 | `version.test.ts` | E8: timestamp comparison BVA, semver. |
 | `worktree-init.test.ts` | E48: hook run with `bash -c` in a real git worktree; local integration (skipped when `~/Project/pi-agent-dashboard` or `PI_AGENT_DASHBOARD_DIR` absent): dashboard `normalizeHook`, `openspec-pipeline config --json`. |
