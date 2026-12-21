@@ -127,7 +127,8 @@ npm test        # vitest
 ```
 
 Releases: bump `version` in `package.json`, commit, push a `v<version>` tag. The release workflow
-checks the tag against `package.json`, runs build and tests, and publishes to npm with the
-`NPM_TOKEN` secret.
+checks the tag against `package.json`, runs build and tests, and publishes to npm through npm
+trusted publishing (GitHub OIDC, environment `npm-publish`, no stored token; provenance is
+attached automatically). A tag whose version is already on npm skips the publish.
 
 License: MIT.

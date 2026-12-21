@@ -67,7 +67,27 @@ describe("workflows", () => {
     expect(at("check-tag-version")).toBeLessThan(at("npm publish"));
     expect(at("npm test")).toBeLessThan(at("npm publish"));
     expect(runs[runs.length - 1]).toBe("npm publish --access public");
-    const env = rel.jobs.publish.steps.at(-1).env;
-    expect(env.NODE_AUTH_TOKEN).toContain("secrets.NPM_TOKEN");
+  });
+
+  it("release publishes through npm trusted publishing (OIDC), never a stored token", () => {
+    const text = fs.readFileSync(path.join(ROOT, ".github/workflows/release.yml"), "utf8");
+    const rel = parse(text);
+    const job = rel.jobs.publish;
+    // Trusted publisher on npmjs.com is bound to: BlackBeltTechnology/pi-dashboard-judo-plugin, release.yml, environment npm-publish.
+    expect(job["runs-on"]).toBe("ubuntu-latest"); // OIDC publishing needs GitHub-hosted runners
+    expect(job.environment).toBe("npm-publish");
+    expect(job.permissions).toEqual({ contents: "read", "id-token": "write" });
+    expect(text).not.toMatch(/NPM_TOKEN|NODE_AUTH_TOKEN/);
+    const steps: { uses?: string; run?: string; with?: Record<string, unknown>; if?: string; id?: string }[] = job.steps;
+    const node = steps.find((s) => s.uses?.startsWith("actions/setup-node"));
+    expect(Number(node?.with?.["node-version"])).toBeGreaterThanOrEqual(24); // npm OIDC needs Node >= 22.14
+    expect(node?.with?.cache).toBeUndefined(); // no dependency cache in the release-privileged job
+    const idx = (needle: string) => steps.findIndex((s) => s.run?.includes(needle));
+    expect(idx("npm install -g npm@")).toBeGreaterThanOrEqual(0); // npm CLI >= 11.5.1 for OIDC
+    expect(idx("npm install -g npm@")).toBeLessThan(idx("npm publish --access public"));
+    // Re-running a tag whose version is already on npm skips the publish instead of failing.
+    const check = steps.find((s) => s.run?.includes("npm view"));
+    expect(check?.id).toBeTruthy();
+    expect(steps.at(-1)?.if).toContain(`steps.${check?.id}.outputs`);
   });
 });
