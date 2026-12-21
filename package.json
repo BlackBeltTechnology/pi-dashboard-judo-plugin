@@ -1,6 +1,6 @@
 {
   "name": "@blackbelt-technology/pi-dashboard-judo-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "pi / pi-dashboard plugin for JUDO application projects: command guard, skills, subagents, /judo-init and /judo-doctor.",
   "type": "module",
   "license": "MIT",
